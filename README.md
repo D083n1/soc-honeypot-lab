@@ -27,6 +27,7 @@ Each dated report below documents one analysis session over the honeypot's captu
 
 - **2026-06-29 — First analysis batch (5 incidents):** credential-guessing compromises, an SSH tunneling attempt toward Cloudflare infrastructure, automated scanning, and a self-identified false positive → [read the report](./incident-reports/2026-06-29-analysis.md)
 - **2026-07-01 — Second analysis batch (6 incidents, 6-day window):** a replayed multi-architecture malware-dropper campaign with SSH persistence, a 25-second automated backdoor deployment chain, and two high-volume automated credential-stuffing bots → [read the report](./incident-reports/2026-07-01-analysis.md)
+- **2026-08-18 — Third analysis batch (4 incidents, ~19-day effective window):** a coordinated SSH-key persistence campaign sharing one `ed25519` key across four source IPs, the return of the RedTail dropper (`130.12.180.51`, corroborated against SANS ISC threat intelligence), high-volume credential stuffing spanning a full `/24` subnet, and recurring actors from the previous reports → [read the report](./incident-reports/2026-08-18-analysis.md)
 
 *(Future reports will be added here as new traffic is captured and analyzed.)*
 
