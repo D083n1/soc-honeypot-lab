@@ -71,7 +71,7 @@ flowchart TD
 
 | Report | Period | Highlights |
 |---|---|---|
-| [Lab Findings](./incident-reports/lab-findings.md) | June – July 2026 | Credential-checking bots, a RedTail malware dropper confirmed with SANS ISC data, an automated backdoor chain, one SSH key shared by 4 IPs, and a false positive from my own testing |
+| [Lab Findings](./incident-reports/2026-07-lab-findings.md) | June – July 2026 | Credential-checking bots, a RedTail malware dropper confirmed with SANS ISC data, an automated backdoor chain, one SSH key shared by 4 IPs, and a false positive from my own testing |
 
 ---
 
