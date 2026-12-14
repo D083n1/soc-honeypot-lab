@@ -1,4 +1,12 @@
-#  SOC & Honeypot Lab
+███████╗ ██████╗  ██████╗    ██╗      █████╗ ██████╗
+██╔════╝██╔═══██╗██╔════╝    ██║     ██╔══██╗██╔══██╗
+███████╗██║   ██║██║         ██║     ███████║██████╔╝
+╚════██║██║   ██║██║         ██║     ██╔══██║██╔══██╗
+███████║╚██████╔╝╚██████╗    ███████╗██║  ██║██████╔╝
+╚══════╝ ╚═════╝  ╚═════╝    ╚══════╝╚═╝  ╚═╝╚═════╝
+
+ Cowrie honeypot  ->  Wazuh SIEM  |  real attacks, real logs
+ ---
 
 ![Status](https://img.shields.io/badge/status-paused-yellow)
 ![Oracle Cloud](https://img.shields.io/badge/Oracle_Cloud-F80000?logo=oracle&logoColor=white)
