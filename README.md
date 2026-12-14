@@ -1,11 +1,13 @@
 ```
+-------------------------------------------------------
 ███████╗ ██████╗  ██████╗    ██╗      █████╗ ██████╗
 ██╔════╝██╔═══██╗██╔════╝    ██║     ██╔══██╗██╔══██╗
 ███████╗██║   ██║██║         ██║     ███████║██████╔╝
 ╚════██║██║   ██║██║         ██║     ██╔══██║██╔══██╗
 ███████║╚██████╔╝╚██████╗    ███████╗██║  ██║██████╔╝
 ╚══════╝ ╚═════╝  ╚═════╝    ╚══════╝╚═╝  ╚═╝╚═════╝
----
+-------------------------------------------------------
+             Cowrie honeypot -> Wazuh SIEM
 ```
 
 ![Status](https://img.shields.io/badge/status-paused-yellow)
@@ -18,7 +20,7 @@
 
 **Author:** Domenico Pisicoli · **Last updated:** 2026-12-14
 
-A self-built home lab that catches **real attacks from the internet** with a Cowrie honeypot on Oracle Cloud, and sends the logs to a **Wazuh SIEM** running on my own machine through an encrypted Tailscale tunnel. No simulated or synthetic data.
+A self-built home lab that catches **real attacks from the internet** with a Cowrie honeypot on Oracle Cloud, and sends the logs to a **Wazuh SIEM** running on a local Ubuntu VM through an encrypted Tailscale tunnel. No simulated or synthetic data.
 
 ---
 
@@ -47,12 +49,19 @@ flowchart TD
         D["Wazuh manager<br/>rules and alerts"] --> E["Wazuh indexer<br/>stores the logs"]
         E --> F["Wazuh dashboard<br/>investigation"]
     end
+
+    classDef navy fill:#0B1F3A,stroke:#4FA3D1,stroke-width:2px,color:#FFFFFF
+    classDef threat fill:#3A0B0B,stroke:#E05252,stroke-width:2px,color:#FFFFFF
+    class B,C,D,E,F navy
+    class A threat
+    style OCI fill:#13294B,stroke:#4FA3D1,color:#FFFFFF
+    style LAB fill:#13294B,stroke:#4FA3D1,color:#FFFFFF
 ```
 
 | Part | Where it runs | What it does |
 |---|---|---|
 | Cowrie | Oracle Cloud VPS, Docker | Fake SSH/Telnet server that records every attack |
-| Wazuh agent | Oracle Cloud VPS | Collects the Cowrie logs and sends them on |
+| Wazuh agent | Oracle Cloud VPS | Forwards the Cowrie logs to the SIEM |
 | Tailscale | Between VPS and VM | Encrypted tunnel, keeps the SIEM off the internet |
 | Wazuh manager, indexer, dashboard | Ubuntu VM on UTM (macOS), Docker | Detection rules, storage and investigation |
 
@@ -73,6 +82,14 @@ flowchart TD
 - Filtered and reviewed the honeypot logs to find attack patterns
 - Caught a false positive in my own data instead of reporting it as a real attack, and hid personal IPs before publishing
 - Set up the infrastructure: Oracle Cloud free tier, Docker, UTM virtualization, Tailscale networking
+
+---
+
+## Scope and Limitations
+
+- Cowrie only emulates an SSH/Telnet server: it records commands and uploaded files, but the malware never runs.
+- The honeypot accepts almost any password, so the login numbers show bot activity, not how easy it is to break into a real server.
+- The SIEM runs on a local VM that is not always on, so there are gaps in the data.
 
 ---
 
