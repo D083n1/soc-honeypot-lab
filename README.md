@@ -1,12 +1,13 @@
+```
 ███████╗ ██████╗  ██████╗    ██╗      █████╗ ██████╗
 ██╔════╝██╔═══██╗██╔════╝    ██║     ██╔══██╗██╔══██╗
 ███████╗██║   ██║██║         ██║     ███████║██████╔╝
 ╚════██║██║   ██║██║         ██║     ██╔══██║██╔══██╗
 ███████║╚██████╔╝╚██████╗    ███████╗██║  ██║██████╔╝
 ╚══════╝ ╚═════╝  ╚═════╝    ╚══════╝╚═╝  ╚═╝╚═════╝
-
- Cowrie honeypot  ->  Wazuh SIEM  |  real attacks, real logs
- ---
+---
+Cowrie honeypot -> Wazuh SIEM : real attacks, real logs
+```
 
 ![Status](https://img.shields.io/badge/status-paused-yellow)
 ![Oracle Cloud](https://img.shields.io/badge/Oracle_Cloud-F80000?logo=oracle&logoColor=white)
@@ -24,28 +25,28 @@ A self-built home lab that catches **real attacks from the internet** with a Cow
 
 ---
 
-##  Goals
+## Goals
 
 1. Build hands-on SOC experience end-to-end: deployment, log collection, custom detection rules and analysis.
 2. Learn to turn real attack logs into clear, simple findings.
 
 ---
 
-##  Architecture
+## Architecture
 
 The exposed honeypot and the SIEM are kept separate. The SIEM is never on the public internet: logs reach it only through an encrypted tunnel.
 
 ```mermaid
 flowchart TD
-    A[" Internet<br/>real attack traffic"] --> B
+    A["Internet<br/>real attack traffic"] --> B
 
-    subgraph OCI[" Oracle Cloud VPS (exposed)"]
+    subgraph OCI["Oracle Cloud VPS (exposed)"]
         B["Cowrie honeypot<br/>(Docker)"] --> C["Wazuh agent"]
     end
 
-    C -- " Tailscale encrypted tunnel" --> D
+    C -- "Tailscale encrypted tunnel" --> D
 
-    subgraph LAB[" Local Ubuntu VM (private)"]
+    subgraph LAB["Local Ubuntu VM (private)"]
         D["Wazuh manager<br/>rules and alerts"] --> E["Wazuh indexer<br/>stores the logs"]
         E --> F["Wazuh dashboard<br/>investigation"]
     end
@@ -60,15 +61,15 @@ flowchart TD
 
 ---
 
-## 📁 Incident Reports
+## Incident Reports
 
 | Report | Period | Highlights |
 |---|---|---|
-| [Lab Findings](./incident-reports/lab-findings.md) | June – August 2026 | Credential-checking bots, a RedTail malware dropper confirmed with SANS ISC data, an automated backdoor chain, one SSH key shared by 4 IPs, and a false positive from my own testing |
+| [Lab Findings](./incident-reports/lab-findings.md) | June – July 2026 | Credential-checking bots, a RedTail malware dropper confirmed with SANS ISC data, an automated backdoor chain, one SSH key shared by 4 IPs, and a false positive from my own testing |
 
 ---
 
-##  Hands-On Experience
+## Hands-On Experience
 
 - Deployed and administered a Wazuh SIEM stack (manager, indexer, dashboard) with Docker Compose, including agent enrollment and troubleshooting log ingestion
 - Wrote custom XML detection rules for Cowrie's JSON logs
@@ -78,7 +79,7 @@ flowchart TD
 
 ---
 
-##  Responsible Use
+## Responsible Use
 
 The honeypot runs in an isolated Docker container on infrastructure I own (Oracle Cloud Always Free tier). It only receives connections that other people start. The lab never scans or contacts any outside system. My own testing IP is hidden in the published reports.
 
