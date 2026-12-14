@@ -6,7 +6,6 @@
 ███████║╚██████╔╝╚██████╗    ███████╗██║  ██║██████╔╝
 ╚══════╝ ╚═════╝  ╚═════╝    ╚══════╝╚═╝  ╚═╝╚═════╝
 ---
-Cowrie honeypot -> Wazuh SIEM : real attacks, real logs
 ```
 
 ![Status](https://img.shields.io/badge/status-paused-yellow)
@@ -20,8 +19,6 @@ Cowrie honeypot -> Wazuh SIEM : real attacks, real logs
 **Author:** Domenico Pisicoli · **Last updated:** 2026-12-14
 
 A self-built home lab that catches **real attacks from the internet** with a Cowrie honeypot on Oracle Cloud, and sends the logs to a **Wazuh SIEM** running on my own machine through an encrypted Tailscale tunnel. No simulated or synthetic data.
-
-> **Status:** collection paused. The infrastructure is intact and analysis resumes in batches.
 
 ---
 
@@ -57,7 +54,7 @@ flowchart TD
 | Cowrie | Oracle Cloud VPS, Docker | Fake SSH/Telnet server that records every attack |
 | Wazuh agent | Oracle Cloud VPS | Collects the Cowrie logs and sends them on |
 | Tailscale | Between VPS and VM | Encrypted tunnel, keeps the SIEM off the internet |
-| Wazuh manager, indexer, dashboard | Ubuntu VM on UTM (macOS) | Detection rules, storage and investigation |
+| Wazuh manager, indexer, dashboard | Ubuntu VM on UTM (macOS), Docker | Detection rules, storage and investigation |
 
 ---
 
