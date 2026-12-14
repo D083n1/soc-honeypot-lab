@@ -2,9 +2,9 @@
 
 **Author:** Domenico Pisicoli
 
-**Project Status:** 🟢 Active
+**Project Status:** 🟡 Paused
 
-**Last Updated:** 2026-07-01
+**Last Updated:** 2026-12-14
 
 **Stack:** Cowrie SSH/Telnet Honeypot (Oracle Cloud) → Wazuh SIEM (local, self-hosted) → Evidence-based incident analysis
 
