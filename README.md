@@ -10,7 +10,7 @@
              Cowrie honeypot -> Wazuh SIEM
 ```
 
-![Status](https://img.shields.io/badge/status-paused-yellow)
+![Status](https://img.shields.io/badge/status-active-brightgreen)
 ![Oracle Cloud](https://img.shields.io/badge/Oracle_Cloud-F80000?logo=oracle&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![Cowrie](https://img.shields.io/badge/Cowrie-honeypot-6B4E9B)
@@ -18,13 +18,13 @@
 ![Tailscale](https://img.shields.io/badge/Tailscale-242424?logo=tailscale&logoColor=white)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?logo=ubuntu&logoColor=white)
 
-**Author:** Domenico Pisicoli · **Last updated:** 2026-12-14
+**Author:** Domenico Pisicoli · **Last updated:** 2026-12-15
 
 A self-built home lab that catches **real attacks from the internet** with a Cowrie honeypot on Oracle Cloud, and sends the logs to a **Wazuh SIEM** running on a local Ubuntu VM through an encrypted Tailscale tunnel. No simulated or synthetic data.
 
 ---
 
-## Goals
+## Objectives
 
 1. Build hands-on SOC experience end-to-end: deployment, log collection, custom detection rules and analysis.
 2. Learn to turn real attack logs into clear, simple findings.
@@ -75,13 +75,34 @@ flowchart TD
 
 ---
 
+## Screenshots
+
+**Threat Hunting dashboard:** alert totals, alert levels over time and the top MITRE ATT&CK techniques.
+
+<img width="3024" height="1652" alt="threat-hunting-dashboard" src="https://github.com/user-attachments/assets/a96d5a20-6a3f-4b3c-b724-c1997d9a168d" />
+<br/><br/><br/>
+
+**Events view:** Cowrie events as they arrive, classified by my custom rules.
+
+<img width="3024" height="1652" alt="threat-hunting-events" src="https://github.com/user-attachments/assets/659aa250-bcca-4cec-ac0d-3e5a6f1e183f" />
+<br/><br/><br/>
+
+**MITRE ATT&CK view:** the same alerts grouped by tactic and technique.
+
+<img width="3024" height="1652" alt="mitre-attack" src="https://github.com/user-attachments/assets/8dfba45f-171e-4162-8f60-e878967f9472" />
+<br/><br/><br/>
+
+---
+
 ## Hands-On Experience
 
 - Deployed and administered a Wazuh SIEM stack (manager, indexer, dashboard) with Docker Compose, including agent enrollment and troubleshooting log ingestion
 - Wrote custom XML detection rules for Cowrie's JSON logs
 - Filtered and reviewed the honeypot logs to find attack patterns
-- Caught a false positive in my own data instead of reporting it as a real attack, and hid personal IPs before publishing
-- Set up the infrastructure: Oracle Cloud free tier, Docker, UTM virtualization, Tailscale networking
+- Built correlation rules that link events from the same attacker (login → file upload → SSH key) and tested every rule with Wazuh Ruleset Test
+- Caught false positive 
+- Hardened the lab
+- Set up the infrastructure
 
 ---
 
@@ -95,8 +116,8 @@ flowchart TD
 
 ## Responsible Use
 
-The honeypot runs in an isolated Docker container on infrastructure I own (Oracle Cloud Always Free tier). It only receives connections that other people start. The lab never scans or contacts any outside system. My own testing IP is hidden in the published reports.
+The honeypot runs in an isolated Docker container on infrastructure I own. It only receives connections that other people start. The lab never scans or contacts any outside system.
 
 ---
 
-Feedback and suggestions are welcome via GitHub Issues.
+Feedback and suggestions are welcome via GitHub Issues :)
