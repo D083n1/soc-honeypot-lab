@@ -202,8 +202,6 @@ For every result I also wrote down how fresh the data is:
 
 - The honeypot accepts almost any password, so the login numbers are high.
 - I did not analyse the malware files themselves, only their hashes.
-- The SIEM runs on a local VM that is not always on, so there are gaps in the data.
-- All numbers come from the Cowrie JSON logs (every daily file), not from the SIEM, because the SIEM has gaps when the VM is off.
 
 ---
 
