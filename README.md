@@ -80,6 +80,10 @@ flowchart TD
 
 ## Screenshots
 
+These screenshots show Wazuh alerts, not Cowrie sessions, so the numbers are different from the reports 
+(see Scope and Limitations).
+
+
 **Threat Hunting dashboard:** alert totals, alert levels over time and the top MITRE ATT&CK techniques.
 
 <img width="3024" height="1652" alt="threat-hunting-dashboard" src="https://github.com/user-attachments/assets/a96d5a20-6a3f-4b3c-b724-c1997d9a168d" />
