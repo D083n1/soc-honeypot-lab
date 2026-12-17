@@ -41,8 +41,8 @@
 | Metric | Value |
 |---|---|
 | Period | 25 June – 21 July 2026 |
-| Successful logins | more than 38,000 |
-| Fastest burst | 92 connections in one second, from one IP |
+| Successful logins | 52,146 |
+| Fastest burst | 143 connections in one second, from one IP (`187.191.2.213`, 9 July) |
 | Common credentials | `admin/admin`, `support/support`, weak `root` passwords |
 | Typical first command | `echo OK`, `uname` |
 
@@ -56,7 +56,7 @@
 ![Low](https://img.shields.io/badge/severity-Low-2E86C1)
 [![T1110.001](https://img.shields.io/badge/MITRE-T1110.001-0B1F3A)](https://attack.mitre.org/techniques/T1110/001/)
 
-**What happened:** One IP (`185.144.27.63`) logged in 1,732 times. After every login it ran one command, `echo -e "\x6F\x6B"`, which prints `ok`. Then it left in less than a second. Later another IP (`45.85.180.221`) did the same thing more than 22,000 times.
+**What happened:** One IP (`185.144.27.63`) logged in 5,290 times in about 40 minutes (25–26 June). After every login it ran one command, `echo -e "\x6F\x6B"`, which prints `ok`. Then it left in less than a second. Later another IP (`45.85.180.221`) did the same thing 26,801 times in about 13 hours (11–12 July).
 
 **How I noticed:** Many logins, always the same small command, very short sessions.
 
@@ -69,9 +69,9 @@
 ![High](https://img.shields.io/badge/severity-High-C0392B)
 [![T1098.004](https://img.shields.io/badge/MITRE-T1098.004-0B1F3A)](https://attack.mitre.org/techniques/T1098/004/)
 
-**What happened:** The IP `130.12.180.51` uploaded 6 files: two scripts and four versions of a program called `redtail`, one for each CPU type (32-bit and 64-bit ARM and x86). It ran the scripts, deleted them, added its SSH key to `authorized_keys`, and locked the file with `chattr +ai`.
+**What happened:** The IP `130.12.180.51` uploaded 6 files: two scripts and four versions of a program called `redtail`, one for each CPU type (32-bit and 64-bit ARM and x86). It ran the scripts, deleted them, replaced the `authorized_keys` file with its own SSH key, and locked the file with `chattr +ai`.
 
-**How I noticed:** File upload events in the logs, with the same file hashes every time. The same IP did this three times: on 25 June, 29 June and 14 July.
+**How I noticed:** File upload events in the logs, with the same file hashes every time. The same IP did this four times: on 25 June, 29 June, 3 July and 14 July.
 
 **What it means:**
 - It sends all CPU versions because it is a bot that attacks many machines without checking them first.
@@ -120,7 +120,7 @@ flowchart LR
 
 **What happened:** 4 different IPs logged in with `support/support` and added the same SSH key, with the label `sysguard`, to `authorized_keys`. Some of them also ran `grep -c "sysguard"` to check that the key was really there.
 
-**How I noticed:** I searched the commands for `authorized_keys` and found the same key four times.
+**How I noticed:** I searched the commands for `authorized_keys` and found the same key coming from four different IPs.
 
 **What it means:** An attacker can change IP easily, but the key stays the same. Only the owner of the matching private key can use it to log in. So the same key probably means the same attacker using different machines.
 
@@ -185,7 +185,7 @@ For every result I also wrote down how fresh the data is:
 
 - The RedTail IP and files are well known: high scores everywhere.
 - All four `sysguard` IPs have a low or zero score today, and they come from very different places (a cloud provider, a university, hosting companies). Without the shared SSH key, nothing would link them. The key is the real clue, not the IPs.
-- `45.85.180.221` made more than 22,000 logins on my honeypot, but VirusTotal shows 0/92. A clean reputation does not mean an IP is safe.
+- `45.85.180.221` made 26,801 logins on my honeypot, but VirusTotal shows 0/92. A clean reputation does not mean an IP is safe.
 
 ---
 
@@ -204,6 +204,7 @@ For every result I also wrote down how fresh the data is:
 - The honeypot accepts almost any password, so the login numbers are high.
 - I did not analyse the malware files themselves, only their hashes.
 - The SIEM runs on a local VM that is not always on, so there are gaps in the data.
+- All numbers come from the Cowrie JSON logs (every daily file), not from the SIEM, because the SIEM has gaps when the VM is off.
 
 ---
 
