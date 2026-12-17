@@ -18,7 +18,7 @@
 ![Tailscale](https://img.shields.io/badge/Tailscale-242424?logo=tailscale&logoColor=white)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?logo=ubuntu&logoColor=white)
 
-**Author:** Domenico Pisicoli · **Last updated:** 2026-12-15
+**Author:** Domenico Pisicoli · **Last updated:** 2026-12-17
 
 A self-built home lab that catches **real attacks from the internet** with a Cowrie honeypot on Oracle Cloud, and sends the logs to a **Wazuh SIEM** running on a local Ubuntu VM through an encrypted Tailscale tunnel. No simulated or synthetic data.
 
@@ -43,6 +43,8 @@ flowchart TD
         B["Cowrie honeypot<br/>(Docker)"] --> C["Wazuh agent"]
     end
 
+    B -- "HTTPS log sharing" --> G["SANS ISC DShield<br/>community threat feed"]
+
     C -- "Tailscale encrypted tunnel" --> D
 
     subgraph LAB["Local Ubuntu VM (private)"]
@@ -52,7 +54,7 @@ flowchart TD
 
     classDef navy fill:#0B1F3A,stroke:#4FA3D1,stroke-width:2px,color:#FFFFFF
     classDef threat fill:#3A0B0B,stroke:#E05252,stroke-width:2px,color:#FFFFFF
-    class B,C,D,E,F navy
+    class B,C,D,E,F,G navy
     class A threat
     style OCI fill:#13294B,stroke:#4FA3D1,color:#FFFFFF
     style LAB fill:#13294B,stroke:#4FA3D1,color:#FFFFFF
@@ -64,6 +66,7 @@ flowchart TD
 | Wazuh agent | Oracle Cloud VPS | Forwards the Cowrie logs to the SIEM |
 | Tailscale | Between VPS and VM | Encrypted tunnel, keeps the SIEM off the internet |
 | Wazuh manager, indexer, dashboard | Ubuntu VM on UTM (macOS), Docker | Detection rules, storage and investigation |
+| SANS ISC DShield | SANS Internet Storm Center | Receives the Cowrie logs (attacker IPs, usernames, passwords) and adds them to its public threat feed. Active since 17 December 2026 |
 
 ---
 
@@ -99,10 +102,11 @@ flowchart TD
 - Deployed and administered a Wazuh SIEM stack (manager, indexer, dashboard) with Docker Compose, including agent enrollment and troubleshooting log ingestion
 - Wrote custom XML detection rules for Cowrie's JSON logs
 - Filtered and reviewed the honeypot logs to find attack patterns
-- Built correlation rules that link events from the same attacker (login → file upload → SSH key) and tested every rule with Wazuh Ruleset Test
+- Built correlation rules that link events from the same attacker and tested every rule with Wazuh Ruleset Test
 - Caught false positive 
 - Hardened the lab
 - Set up the infrastructure
+- Connected Cowrie to SANS ISC DShield to share attack data with the security community
 
 ---
 
@@ -116,7 +120,7 @@ flowchart TD
 
 ## Responsible Use
 
-The honeypot runs in an isolated Docker container on infrastructure I own. It only receives connections that other people start. The lab never scans or contacts any outside system.
+The honeypot runs in an isolated container on infrastructure I own. It only receives connections that other people start. The lab never scans or attacks any outside system. It only sends the Cowrie logs to my own SIEM and SANS ISC DShield.
 
 ---
 
