@@ -56,7 +56,7 @@
 ![Low](https://img.shields.io/badge/severity-Low-2E86C1)
 [![T1110.001](https://img.shields.io/badge/MITRE-T1110.001-0B1F3A)](https://attack.mitre.org/techniques/T1110/001/)
 
-**What happened:** One IP (`185.144.27.63`) logged in 5,290 times in about 40 minutes (25–26 June). After every login it ran one command, `echo -e "\x6F\x6B"`, which prints `ok`. Then it left in less than a second. Later another IP (`45.85.180.221`) did the same thing 26,801 times in about 13 hours (11–12 July).
+**What happened:** One IP (`185.144.27.63`) logged in 5,290 times in about 40 minutes (25–26 June). After almost every login it ran one command, `echo -e "\x6F\x6B"`, which prints `ok`. Then it left: a session lasted 0.4 seconds on average. Later another IP (`45.85.180.221`) did the same thing 26,801 times in about 13 hours (11–12 July), with sessions of about 1 second.
 
 **How I noticed:** Many logins, always the same small command, very short sessions.
 
@@ -99,17 +99,16 @@ flowchart LR
     S2 --> S3["3. Check tools<br/>perl, nc, python3"]
     S3 --> S4["4. Reverse<br/>shell script"]
     S4 --> S5["5. Add<br/>SSH key"]
-    S5 --> S6["6. Log in<br/>with the key"]
 
     classDef navy fill:#0B1F3A,stroke:#4FA3D1,stroke-width:2px,color:#FFFFFF
-    classDef fail fill:#3A0B0B,stroke:#E05252,stroke-width:2px,color:#FFFFFF
     class S1,S2,S3,S4,S5 navy
-    class S6 fail
 ```
 
 **How I noticed:** Same IP, one step per session, all inside 25 seconds.
 
-**What it means:** No human types this fast. It is a script that follows a checklist: steal password hashes, test the server, install a way back in, check that it works. The last step (in red) failed only because Cowrie doesn't accept SSH keys. On a real server it would have worked.
+**What it means:** No human types this fast. It is a script that follows a checklist: steal password hashes, test the server, check which tools are available, install a way back in.
+
+**Note:** In every session the attacker's SSH client first offered a public key, then logged in with `support/support`. This key is not the one it added to `authorized_keys`, so it was probably just the default key on the attacker's machine. The last session only offered this key and closed without logging in.
 
 ---
 
