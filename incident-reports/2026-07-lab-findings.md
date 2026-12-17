@@ -29,8 +29,8 @@
 | 5 | [A false positive: my own traffic](#5-a-false-positive-my-own-traffic) | ![Info](https://img.shields.io/badge/-Info-7F8C8D) | — |
 
 **Severity levels**
-- **High:** the attacker installs malware or a backdoor
-- **Medium:** the attacker only adds an SSH key
+- **High:** the attacker tries to install malware or a backdoor
+- **Medium:** the attacker only tries to add an SSH key
 - **Low:** password checking only
 - **Info:** not an attack
 
@@ -44,7 +44,7 @@
 | Successful logins | 52,146 |
 | Fastest burst | 143 connections in one second, from one IP (`187.191.2.213`, 9 July) |
 | Common credentials | `admin/admin`, `support/support`, weak `root` passwords |
-| Typical first command | `echo OK`, `uname` |
+| Typical first command | `echo -e "\x6F\x6B"` (prints `ok`), `echo OK`, `uname` |
 
 > The honeypot accepts almost any password. This is why the numbers are so high.
 > They show how many bots try to log in, not how hard it is to break into a real server.
@@ -106,7 +106,7 @@ flowchart LR
 
 **How I noticed:** Same IP, one step per session, all inside 25 seconds.
 
-**What it means:** No human types this fast. It is a script that follows a checklist: steal password hashes, test the server, check which tools are available, install a way back in.
+**What it means:** The timing is consistent with an automated script, not a person typing. The script follows a checklist: steal password hashes, test the server, check which tools are available, install a way back in.
 
 **Note:** In every session the attacker's SSH client first offered a public key, then logged in with `support/support`. This key is not the one it added to `authorized_keys`, so it was probably just the default key on the attacker's machine. The last session only offered this key and closed without logging in.
 
@@ -121,7 +121,7 @@ flowchart LR
 
 **How I noticed:** I searched the commands for `authorized_keys` and found the same key coming from four different IPs.
 
-**What it means:** An attacker can change IP easily, but the key stays the same. Only the owner of the matching private key can use it to log in. So the same key probably means the same attacker using different machines.
+**What it means:** An attacker can change IP easily, but the key stays the same. Only the owner of the matching private key can use it to log in. So the same key probably means the same attacker using different machines, or a shared tool or infrastructure.
 
 ---
 
@@ -178,7 +178,7 @@ For every result I also wrote down how fresh the data is:
 | Type | Value | Incident | Result |
 |---|---|---|---|
 | SSH key (`sysguard`) | `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPazfwbdgy0GyIIj0tq6nFTg60Eh/KnVdpA++0m/9vvm` | 4 | No public results on Google (2026-12-14) |
-| Reverse shell target | `156.239.42.225:14001` | 3 | The attacker's own IP (see above) |
+| Reverse shell target | `156.239.42[.]225:14001` | 3 | The attacker's own IP (see above) |
 
 ### What the OSINT check shows
 
@@ -202,6 +202,8 @@ For every result I also wrote down how fresh the data is:
 
 - The honeypot accepts almost any password, so the login numbers are high.
 - I did not analyse the malware files themselves, only their hashes.
+- The SIEM runs on a local VM that is not always on, so there are gaps in the data.
+- All numbers come from the Cowrie JSON logs (every daily file), not from the SIEM, because the SIEM has gaps when the VM is off.
 
 ---
 
