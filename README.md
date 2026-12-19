@@ -26,7 +26,7 @@ A self-built home lab that catches **real attacks from the internet** with a Cow
 
 ## Objectives
 
-1. Build hands-on SOC experience end-to-end: deployment, log collection, custom detection rules and analysis.
+1. Build hands on SOC experience: deployment, log collection, custom detection rules and analysis.
 2. Learn to turn real attack logs into clear, simple findings.
 
 ---
@@ -110,7 +110,7 @@ These screenshots show Wazuh alerts, not Cowrie sessions, so the numbers are dif
 - Caught false positive 
 - Hardened the lab
 - Set up the infrastructure
-- Connected Cowrie to SANS ISC DShield to share attack data with the security community
+- Connected Cowrie to SANS ISC DShield to share attack data with the community
 
 ---
 
