@@ -20,7 +20,7 @@
 
 **Author:** Domenico Pisicoli · **Last updated:** 2026-12-17
 
-A self-built home lab that catches **real attacks from the internet** with a Cowrie honeypot on Oracle Cloud, and sends the logs to a **Wazuh SIEM** running on a local Ubuntu VM through an encrypted Tailscale tunnel. No simulated or synthetic data.
+A self built home lab that catches **real attacks from the internet** with a Cowrie honeypot on Oracle Cloud, and sends the logs to a **Wazuh SIEM** running on a local Ubuntu VM through an encrypted Tailscale tunnel. No simulated or synthetic data.
 
 ---
 
